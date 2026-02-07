@@ -1,20 +1,20 @@
 import { NextRequest, NextResponse } from "next/server";
 import jwt from "jsonwebtoken"
 
-
 export async function POST(req:NextRequest){
-     const body= await req.json();
 
-     const username=body.username;
-     const password=body.password;
+    const body=await req.json();
 
-     const userId=1;
+    const username=body.username;
+    const password=body.password;
 
-     const token=jwt.sign({
+    const userId=1;
+
+    const token=jwt.sign({
         userId
-     },"Secret")
+    },"secret")
 
-     return NextResponse.json({
+    return NextResponse.json({
         token
-     })
+    })
 }
